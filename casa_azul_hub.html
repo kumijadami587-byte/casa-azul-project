@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Casa Azul Guesthouse · Oaxaca Online Booking &amp; Bookings Sheet</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Fraunces', 'Georgia', 'serif'],
+          },
+          colors: {
+            cobalt: {
+              50: '#eef4ff',
+              100: '#dbe8ff',
+              600: '#1d4ed8',
+              700: '#1e40af',
+              800: '#1e3a8a',
+              900: '#172554',
+            },
+            terracotta: {
+              50: '#fdf4f0',
+              100: '#fbe6dc',
+              200: '#f5c2ad',
+              500: '#c85a32',
+              600: '#a84420',
+              700: '#873518',
+            },
+            sand: {
+              50: '#fbf8f3',
+              100: '#f4ede1',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #fbf8f3;
+      color: #1e293b;
+    }
+    .font-display {
+      font-family: 'Fraunces', Georgia, serif;
+    }
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Toast Notification Banner (No alert() or confirm()) -->
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 max-w-md transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none no-print">
+    <div id="toast-box" class="rounded-2xl px-4 py-3 shadow-lg border bg-slate-900 text-white border-slate-700 flex items-center gap-3 text-sm">
+      <span id="toast-icon" class="font-bold">✓</span>
+      <span id="toast-text">Updated.</span>
+    </div>
+  </div>
+
+  <!-- Top Navigation Header -->
+  <header class="bg-cobalt-900 text-white border-b border-cobalt-700/60 sticky top-0 z-40 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-terracotta-500 flex items-center justify-center font-display font-bold text-xl text-white shrink-0">
+          CA
+        </div>
+        <div>
+          <h1 class="font-display text-xl sm:text-2xl font-bold tracking-tight">
+            Casa Azul Guesthouse · Oaxaca, Mexico
+          </h1>
+          <p class="text-xs sm:text-sm text-cobalt-100/90">
+            9-Room Guesthouse · Room Photos, Conflict-Checked Booking Form &amp; Unified Bookings Sheet
+          </p>
+        </div>
+      </div>
+
+      <nav aria-label="Primary Sections" class="flex flex-wrap items-center gap-2 text-xs font-semibold">
+        <a href="#rooms-section" class="px-3.5 py-2 rounded-xl bg-cobalt-700 hover:bg-cobalt-600 text-white transition">
+          9 Rooms
+        </a>
+        <a href="#photo-studio-section" class="px-3.5 py-2 rounded-xl bg-cobalt-800 hover:bg-cobalt-700 text-cobalt-100 border border-cobalt-600 transition">
+          Photo Studio
+        </a>
+        <a href="#booking-section" class="px-3.5 py-2 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white transition">
+          Book a Room
+        </a>
+        <a href="#sheet-section" class="px-3.5 py-2 rounded-xl bg-white text-cobalt-900 hover:bg-sand-100 transition">
+          Bookings Sheet (<span id="header-bookings-count">0</span>)
+        </a>
+        <a href="#guide-section" class="px-3.5 py-2 rounded-xl bg-cobalt-800 hover:bg-cobalt-700 text-cobalt-100 border border-cobalt-600 transition">
+          Staff &amp; Hosting Guide
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-7 space-y-12">
+
+    <!-- Guesthouse Overview & Live Counters -->
+    <section class="bg-white rounded-3xl p-6 sm:p-8 border border-sand-100 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+      <div class="lg:col-span-8 space-y-3">
+        <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-terracotta-50 text-terracotta-700 border border-terracotta-200">
+          Oaxaca, Mexico · 9 Rooms · Zero Double-Bookings
+        </span>
+        <h2 class="font-display text-2xl sm:text-4xl font-bold text-slate-900 leading-tight">
+          Oaxacan Guesthouse Rooms &amp; One Unified Bookings Sheet
+        </h2>
+        <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+          Manage all 9 rooms at Casa Azul with edited room photos, live date availability, a conflict-checking booking form, and one unified bookings sheet across <strong>Direct Site</strong>, <strong>OTA Channel 1</strong>, <strong>OTA Channel 2</strong>, <strong>OTA Channel 3</strong>, and <strong>Email</strong>.
+        </p>
+      </div>
+      <div class="lg:col-span-4 grid grid-cols-2 gap-3 text-center">
+        <div class="rounded-2xl bg-cobalt-50 border border-cobalt-100 p-4">
+          <div id="hero-open-rooms" class="text-2xl sm:text-3xl font-bold text-cobalt-700">9</div>
+          <div class="text-xs font-medium text-cobalt-900 mt-0.5">Rooms Open for Dates</div>
+        </div>
+        <div class="rounded-2xl bg-terracotta-50 border border-terracotta-100 p-4">
+          <div id="hero-active-bookings" class="text-2xl sm:text-3xl font-bold text-terracotta-700">0</div>
+          <div class="text-xs font-medium text-terracotta-900 mt-0.5">Active Reservations</div>
+        </div>
+        <div class="rounded-2xl bg-sand-50 border border-slate-200 p-4 col-span-2">
+          <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Selected Availability Window</div>
+          <div id="hero-date-window" class="text-sm font-bold text-slate-800 mt-1">2026-12-10 → 2026-12-13</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 1. ALL 9 GUEST ROOMS WITH RATES, DESCRIPTIONS & LIVE AVAILABILITY     -->
+    <!-- ===================================================================== -->
+    <section id="rooms-section" class="space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-terracotta-600">Guest Rooms</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900">
+            All 9 Rooms at Casa Azul
+          </h2>
+          <p class="text-sm text-slate-600 mt-1">
+            Links directly to <code class="px-1.5 py-0.5 rounded bg-sand-100 text-slate-800 text-xs">./photos/room-01-terraza-azul.jpg</code> through <code class="px-1.5 py-0.5 rounded bg-sand-100 text-slate-800 text-xs">./photos/room-09-silencio-del-patio.jpg</code> with automatic room-scene fallback artwork when local files are absent.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 bg-white p-2.5 rounded-2xl border border-slate-200 shadow-sm text-xs">
+          <label for="status-checkin" class="font-semibold text-slate-700">Check dates:</label>
+          <input id="status-checkin" type="date" value="2026-12-10" onchange="syncDatesFromStatusBar()" class="rounded-xl border border-slate-300 px-2.5 py-1.5 text-xs font-medium" />
+          <span class="text-slate-400">to</span>
+          <input id="status-checkout" type="date" value="2026-12-13" onchange="syncDatesFromStatusBar()" class="rounded-xl border border-slate-300 px-2.5 py-1.5 text-xs font-medium" />
+        </div>
+      </div>
+
+      <div id="rooms-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Populated dynamically by JavaScript -->
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 2. INTERACTIVE ROOM PHOTO EDITOR & STUDIO                             -->
+    <!-- ===================================================================== -->
+    <section id="photo-studio-section" class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-slate-100 pb-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-cobalt-600">Room Photo Editor &amp; Studio</span>
+          <h2 class="font-display text-2xl font-bold text-slate-900">
+            Side-by-Side &amp; Full Photo Adjustment Studio
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
+            Select any of the 9 rooms, switch between side-by-side or full preview, tune Brightness, Warmth, and Contrast, and save or copy preset values.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <label for="photo-room-select" class="text-xs font-semibold text-slate-700">Room:</label>
+          <select id="photo-room-select" onchange="selectPhotoRoom(this.value)" class="rounded-xl border border-slate-300 bg-sand-50 px-3 py-2 text-xs sm:text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-cobalt-600">
+          </select>
+          <button type="button" id="toggle-view-mode-btn" onclick="togglePhotoViewMode()" class="px-3.5 py-2 rounded-xl bg-cobalt-50 hover:bg-cobalt-100 text-cobalt-800 border border-cobalt-200 text-xs font-semibold transition cursor-pointer">
+            View: Side-by-Side
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Preview Stage -->
+        <div class="lg:col-span-7 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span id="photo-caption" class="font-bold text-slate-900 text-sm">Room 1 · Terraza Azul</span>
+            <span id="photo-path-badge" class="font-mono px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 border border-slate-200">
+              ./photos/room-01-terraza-azul.jpg
+            </span>
+          </div>
+
+          <!-- Side-by-Side Mode -->
+          <div id="stage-side-by-side" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="space-y-1.5">
+              <div class="text-xs font-semibold text-slate-500">Original / Unfiltered</div>
+              <div class="rounded-2xl overflow-hidden border border-slate-200 bg-slate-100 aspect-[16/10] relative">
+                <img id="studio-original-img" src="./photos/room-01-terraza-azul.jpg" alt="Original room photo" class="w-full h-full object-cover" />
+              </div>
+            </div>
+            <div class="space-y-1.5">
+              <div class="text-xs font-semibold text-cobalt-700">Edited Preview</div>
+              <div class="rounded-2xl overflow-hidden border-2 border-cobalt-200 bg-slate-100 aspect-[16/10] relative">
+                <img id="studio-edited-img" src="./photos/room-01-terraza-azul.jpg" alt="Edited room photo preview" class="w-full h-full object-cover transition-all duration-150" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Full Preview Mode -->
+          <div id="stage-full-preview" class="hidden space-y-1.5">
+            <div class="text-xs font-semibold text-cobalt-700">Full Edited Preview</div>
+            <div class="rounded-2xl overflow-hidden border-2 border-cobalt-200 bg-slate-100 aspect-[16/10] relative">
+              <img id="studio-full-img" src="./photos/room-01-terraza-azul.jpg" alt="Full edited room photo preview" class="w-full h-full object-cover transition-all duration-150" />
+            </div>
+          </div>
+
+          <div id="photo-preset-summary" class="rounded-xl bg-sand-50 border border-sand-100 px-3.5 py-2 text-xs font-mono text-slate-700">
+            filter: brightness(1.12) sepia(0.22) hue-rotate(-6deg) contrast(1.08);
+          </div>
+        </div>
+
+        <!-- Controls Panel -->
+        <div class="lg:col-span-5 bg-sand-50 rounded-2xl p-5 border border-sand-100 space-y-4">
+          <h3 class="font-bold text-slate-900 text-base">Live Photo Sliders</h3>
+
+          <div>
+            <div class="flex justify-between text-xs font-semibold text-slate-700 mb-1">
+              <span>Brightness</span>
+              <span id="label-brightness" class="text-cobalt-700">112%</span>
+            </div>
+            <input id="ctrl-brightness" type="range" min="70" max="145" value="112" oninput="applyPhotoControls()" class="w-full accent-cobalt-600 cursor-pointer" />
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs font-semibold text-slate-700 mb-1">
+              <span>Warmth (Sepia &amp; Hue)</span>
+              <span id="label-warmth" class="text-terracotta-600">22%</span>
+            </div>
+            <input id="ctrl-warmth" type="range" min="0" max="75" value="22" oninput="applyPhotoControls()" class="w-full accent-terracotta-500 cursor-pointer" />
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs font-semibold text-slate-700 mb-1">
+              <span>Contrast</span>
+              <span id="label-contrast" class="text-slate-800">108%</span>
+            </div>
+            <input id="ctrl-contrast" type="range" min="75" max="140" value="108" oninput="applyPhotoControls()" class="w-full accent-slate-800 cursor-pointer" />
+          </div>
+
+          <div class="pt-2 grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <button type="button" onclick="savePhotoAdjustmentToRoom()" class="py-2.5 px-3 rounded-xl bg-cobalt-700 hover:bg-cobalt-600 text-white text-xs font-semibold transition cursor-pointer">
+              Save to Room
+            </button>
+            <button type="button" onclick="copyPhotoPresetCSS()" class="py-2.5 px-3 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-semibold transition cursor-pointer">
+              Copy Preset
+            </button>
+            <button type="button" onclick="resetPhotoControls()" class="py-2.5 px-3 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-xs font-semibold transition cursor-pointer">
+              Reset
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 3. COMPLETE RESERVATION BOOKING FORM WITH CONFLICT PREVENTION       -->
+    <!-- ===================================================================== -->
+    <section id="booking-section" class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-5">
+      <div class="border-b border-slate-100 pb-4">
+        <span class="text-xs font-bold uppercase tracking-wider text-terracotta-600">New Reservation</span>
+        <h2 class="font-display text-2xl font-bold text-slate-900">
+          Reservation Booking Form (Anti-Double-Booking)
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
+          Checks overlapping dates on the selected room across <strong>Direct Site</strong>, <strong>OTA Channel 1</strong>, <strong>OTA Channel 2</strong>, <strong>OTA Channel 3</strong>, and <strong>Email</strong>. Adjacent/non-overlapping stays (such as check-out on 2026-12-13 and check-in on 2026-12-13) are allowed.
+        </p>
+      </div>
+
+      <form id="booking-form" onsubmit="handleCreateBooking(event)" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div>
+          <label for="input-guest" class="block text-xs font-semibold text-slate-700 mb-1">Guest Full Name *</label>
+          <input id="input-guest" type="text" required placeholder="e.g., Mateo &amp; Lucía Morales" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-cobalt-600" />
+        </div>
+
+        <div>
+          <label for="input-contact" class="block text-xs font-semibold text-slate-700 mb-1">Guest Email or Phone *</label>
+          <input id="input-contact" type="text" required placeholder="e.g., mateo@example.com or +52 951..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-cobalt-600" />
+        </div>
+
+        <div>
+          <label for="input-room" class="block text-xs font-semibold text-slate-700 mb-1">Room (1–9) *</label>
+          <select id="input-room" onchange="evaluateBookingFormConflict()" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-cobalt-600">
+            <!-- Populated dynamically -->
+          </select>
+        </div>
+
+        <div>
+          <label for="input-checkin" class="block text-xs font-semibold text-slate-700 mb-1">Check-In Date *</label>
+          <input id="input-checkin" type="date" required value="2026-12-10" onchange="evaluateBookingFormConflict()" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-cobalt-600" />
+        </div>
+
+        <div>
+          <label for="input-checkout" class="block text-xs font-semibold text-slate-700 mb-1">Check-Out Date *</label>
+          <input id="input-checkout" type="date" required value="2026-12-13" onchange="evaluateBookingFormConflict()" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-cobalt-600" />
+        </div>
+
+        <div>
+          <label for="input-channel" class="block text-xs font-semibold text-slate-700 mb-1">Booking Channel *</label>
+          <select id="input-channel" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-cobalt-600">
+            <option value="Direct Site">Direct Site</option>
+            <option value="OTA Channel 1">OTA Channel 1</option>
+            <option value="OTA Channel 2">OTA Channel 2</option>
+            <option value="OTA Channel 3">OTA Channel 3</option>
+            <option value="Email">Email</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="input-guests" class="block text-xs font-semibold text-slate-700 mb-1">Number of Guests *</label>
+          <input id="input-guests" type="number" min="1" max="6" value="2" required oninput="evaluateBookingFormConflict()" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-cobalt-600" />
+        </div>
+
+        <div class="md:col-span-1 lg:col-span-2">
+          <label for="input-notes" class="block text-xs font-semibold text-slate-700 mb-1">Notes (Arrival Time, Bed Request, Channel Ref)</label>
+          <input id="input-notes" type="text" placeholder="e.g., Arriving 15:30 · Confirmed from OTA Channel 1" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-cobalt-600" />
+        </div>
+
+        <!-- Live Conflict / Validation Status Box -->
+        <div id="booking-conflict-alert" class="md:col-span-2 lg:col-span-3 rounded-2xl p-4 border text-xs sm:text-sm bg-emerald-50 border-emerald-200 text-emerald-900">
+          Checking room dates and guest capacity...
+        </div>
+
+        <div class="md:col-span-2 lg:col-span-3 flex flex-wrap items-center justify-between gap-3 pt-1">
+          <div id="booking-price-preview" class="text-sm font-bold text-slate-800">
+            Estimated Stay Total: $0
+          </div>
+          <button id="booking-submit-btn" type="submit" class="px-6 py-3 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white font-semibold text-sm shadow-sm transition cursor-pointer">
+            Save to Unified Bookings Sheet
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 4. UNIFIED BOOKINGS SHEET TABLE                                       -->
+    <!-- ===================================================================== -->
+    <section id="sheet-section" class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 border-b border-slate-100 pb-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-cobalt-600">Single Source of Truth</span>
+          <h2 class="font-display text-2xl font-bold text-slate-900">
+            Unified Bookings Sheet (All Channels)
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
+            Search, filter by channel or status, confirm/cancel/delete rows, reset to default data, or export CSV for Google Sheets and Excel.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="exportBookingsCSV()" class="px-4 py-2 rounded-xl bg-cobalt-700 hover:bg-cobalt-600 text-white text-xs font-semibold transition cursor-pointer">
+            Export CSV
+          </button>
+          <button type="button" onclick="resetToDefaultData()" class="px-4 py-2 rounded-xl bg-sand-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold border border-slate-300 transition cursor-pointer">
+            Reset to Default Data
+          </button>
+        </div>
+      </div>
+
+      <!-- Search & Filter Controls -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <input id="sheet-search" type="text" oninput="renderBookingsSheet()" placeholder="Search ID, guest, contact, room, or notes..." class="rounded-xl border border-slate-300 px-3.5 py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-cobalt-600" />
+
+        <select id="sheet-filter-channel" onchange="renderBookingsSheet()" class="rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs sm:text-sm font-medium">
+          <option value="ALL">All Channels</option>
+          <option value="Direct Site">Direct Site</option>
+          <option value="OTA Channel 1">OTA Channel 1</option>
+          <option value="OTA Channel 2">OTA Channel 2</option>
+          <option value="OTA Channel 3">OTA Channel 3</option>
+          <option value="Email">Email</option>
+        </select>
+
+        <select id="sheet-filter-status" onchange="renderBookingsSheet()" class="rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs sm:text-sm font-medium">
+          <option value="ALL">All Statuses</option>
+          <option value="Confirmed">Confirmed</option>
+          <option value="Pending">Pending</option>
+          <option value="Cancelled">Cancelled</option>
+        </select>
+      </div>
+
+      <!-- Bookings Sheet Table -->
+      <div class="overflow-x-auto rounded-2xl border border-slate-200">
+        <table class="min-w-full divide-y divide-slate-200 text-left text-xs sm:text-sm">
+          <thead class="bg-cobalt-900 text-white text-xs uppercase tracking-wider">
+            <tr>
+              <th class="px-4 py-3">ID</th>
+              <th class="px-4 py-3">Guest &amp; Contact</th>
+              <th class="px-4 py-3">Room</th>
+              <th class="px-4 py-3">Check-In</th>
+              <th class="px-4 py-3">Check-Out</th>
+              <th class="px-4 py-3">Guests</th>
+              <th class="px-4 py-3">Channel</th>
+              <th class="px-4 py-3">Total</th>
+              <th class="px-4 py-3">Status</th>
+              <th class="px-4 py-3 text-right">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="bookings-table-body" class="divide-y divide-slate-100 bg-white">
+            <!-- Populated dynamically by JavaScript -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 5. ESSENTIAL STAFF & HOSTING GUIDE                                  -->
+    <!-- ===================================================================== -->
+    <section id="guide-section" class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <!-- Anti-Double-Booking Across 3 Sites + Email -->
+      <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-3">
+        <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-cobalt-100 text-cobalt-800">
+          Zero Double-Bookings
+        </span>
+        <h3 class="font-display text-xl font-bold text-slate-900">
+          How Double-Booking Is Prevented Across 3 Sites &amp; Email
+        </h3>
+        <ul class="space-y-2.5 text-xs sm:text-sm text-slate-700 leading-relaxed list-disc pl-5">
+          <li><strong>One Master Sheet:</strong> Every reservation from Direct Site, OTA Channel 1, OTA Channel 2, OTA Channel 3, and Email is recorded in one unified Bookings Sheet instead of scattered lists.</li>
+          <li><strong>Exact Date-Overlap Rule:</strong> On the same room, a new booking conflicts with an active booking whenever <code class="text-xs bg-sand-100 px-1 rounded">newStart &lt; existingEnd</code> and <code class="text-xs bg-sand-100 px-1 rounded">newEnd &gt; existingStart</code>.</li>
+          <li><strong>Same-Day Turnovers Allowed:</strong> Check-out on <code>2026-12-13</code> and check-in on <code>2026-12-13</code> do not overlap, so rooms can turn over cleanly on the same day.</li>
+        </ul>
+      </div>
+
+      <!-- Transparent Hosting & Build Cost Guidance -->
+      <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-3">
+        <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-terracotta-100 text-terracotta-800">
+          Hosting &amp; Cost Guide
+        </span>
+        <h3 class="font-display text-xl font-bold text-slate-900">
+          Transparent Hosting &amp; Setup Costs
+        </h3>
+        <div class="rounded-2xl border border-slate-200 divide-y divide-slate-100 text-xs sm:text-sm">
+          <div class="p-3 flex justify-between gap-2">
+            <span class="text-slate-700">Static Website Hosting</span>
+            <span class="font-semibold text-emerald-700">$0 – $7 / mo</span>
+          </div>
+          <div class="p-3 flex justify-between gap-2">
+            <span class="text-slate-700">Custom Domain (.com)</span>
+            <span class="font-semibold text-slate-800">~$12 – $15 / yr</span>
+          </div>
+          <div class="p-3 flex justify-between gap-2">
+            <span class="text-slate-700">Google Sheets &amp; Email</span>
+            <span class="font-semibold text-slate-800">$0 – $6 / mo</span>
+          </div>
+          <div class="p-3 flex justify-between gap-2 bg-sand-50 font-bold">
+            <span class="text-slate-900">2-Week Build Benchmark</span>
+            <span class="text-cobalt-700">USD 550 (~KES 71,000)</span>
+          </div>
+        </div>
+        <p class="text-xs text-slate-500">
+          Lightweight static files + CSV/Google Sheets keep ongoing hosting affordable for a 9-room guesthouse.
+        </p>
+      </div>
+
+      <!-- Non-Technical Staff Runbook -->
+      <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">
+            Staff Runbook
+          </span>
+          <button type="button" onclick="window.print()" class="text-xs font-semibold text-cobalt-700 hover:underline cursor-pointer no-print">
+            Print Runbook
+          </button>
+        </div>
+        <h3 class="font-display text-xl font-bold text-slate-900">
+          Simple Daily Runbook for Staff
+        </h3>
+        <ol class="space-y-2 text-xs sm:text-sm text-slate-700 leading-relaxed list-decimal pl-5">
+          <li><strong>Morning Sync (08:00):</strong> Check overnight reservations from OTA Channel 1, OTA Channel 2, OTA Channel 3, and Email, and enter them into the Bookings Sheet.</li>
+          <li><strong>Before Confirming:</strong> Always enter the room and dates in the booking form first so conflict checking verifies availability.</li>
+          <li><strong>Close Out Channels:</strong> After any booking is confirmed, block those dates on the other OTA channels and update the sheet.</li>
+          <li><strong>Cancellations:</strong> Mark cancelled stays as <em>Cancelled</em> (or remove accidental test entries) and export CSV backups regularly.</li>
+        </ol>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bg-cobalt-900 text-cobalt-100 border-t border-cobalt-800 mt-12 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs">
+      <div class="font-semibold text-white">Casa Azul Guesthouse · Oaxaca, Mexico</div>
+      <div>9 Rooms · Direct Site, OTA Channels 1–3 &amp; Email Unified Bookings</div>
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. ROOM DATA, LOCAL PHOTO PATHS & VISUAL ROOM SCENE FALLBACKS
+    // =========================================================================
+    const STORAGE_KEY = "casa_azul_oaxaca_complete_v1";
+    let photoViewMode = "side-by-side"; // "side-by-side" | "full"
+
+    const ROOM_PHOTO_FILES = {
+      1: "room-01-terraza-azul.jpg",
+      2: "room-02-patio-bugambilia.jpg",
+      3: "room-03-adobe-serena.jpg",
+      4: "room-04-jardin-sol.jpg",
+      5: "room-05-vigas-de-mezquite.jpg",
+      6: "room-06-altillo-ladrillo.jpg",
+      7: "room-07-lino-natural.jpg",
+      8: "room-08-madera-clara.jpg",
+      9: "room-09-silencio-del-patio.jpg"
+    };
+
+    const DEFAULT_ROOMS = [
+      { number: 1, name: "Terraza Azul", rate: 95, maxGuests: 2, bed: "Queen Bed", description: "Cobalt-trimmed balcony room overlooking the quiet courtyard and rooftop breeze." },
+      { number: 2, name: "Patio Bugambilia", rate: 105, maxGuests: 2, bed: "King Bed", description: "Sunlit ground-floor room opening onto bougainvillea and hand-laid clay tiles." },
+      { number: 3, name: "Adobe Serena", rate: 90, maxGuests: 2, bed: "Queen Bed", description: "Cool adobe walls, carved cedar headboard, and warm Oaxacan textiles." },
+      { number: 4, name: "Jalatlaco Loft", rate: 120, maxGuests: 3, bed: "King + Twin", description: "High beamed ceiling with extra sleeping space ideal for a friend or child." },
+      { number: 5, name: "Mirador del Valle", rate: 125, maxGuests: 2, bed: "King Bed", description: "Elevated corner room with morning valley light and private seating nook." },
+      { number: 6, name: "Casa Mezcal", rate: 110, maxGuests: 2, bed: "Queen Bed", description: "Warm terracotta accents, artisan ceramics, and shaded courtyard access." },
+      { number: 7, name: "Jardín de Barro", rate: 100, maxGuests: 2, bed: "Queen Bed", description: "Surrounded by potted ferns and black-clay accents steps from the garden." },
+      { number: 8, name: "Suite Monte Albán", rate: 145, maxGuests: 4, bed: "2 Queen Beds", description: "Spacious family or small-group room with generous seating and dual closets." },
+      { number: 9, name: "Cielo de Oaxaca", rate: 115, maxGuests: 2, bed: "King Bed", description: "Top-floor sunlit sanctuary with cross-ventilation and evening star views." }
+    ];
+
+    const DEFAULT_PHOTO_PRESETS = {
+      1: { brightness: 112, warmth: 22, contrast: 108 },
+      2: { brightness: 115, warmth: 28, contrast: 106 },
+      3: { brightness: 106, warmth: 25, contrast: 110 },
+      4: { brightness: 110, warmth: 18, contrast: 107 },
+      5: { brightness: 114, warmth: 20, contrast: 109 },
+      6: { brightness: 108, warmth: 30, contrast: 110 },
+      7: { brightness: 111, warmth: 16, contrast: 106 },
+      8: { brightness: 113, warmth: 20, contrast: 108 },
+      9: { brightness: 116, warmth: 15, contrast: 107 }
+    };
+
+    const DEFAULT_BOOKINGS = [
+      {
+        id: "CA-101",
+        guest: "Sofía & Diego Navarro",
+        contact: "sofia.navarro@example.com",
+        roomNumber: 2,
+        checkIn: "2026-12-10",
+        checkOut: "2026-12-13",
+        guests: 2,
+        channel: "OTA Channel 1",
+        total: 315,
+        status: "Confirmed",
+        notes: "Late afternoon arrival"
+      },
+      {
+        id: "CA-102",
+        guest: "Hannah Lindqvist",
+        contact: "+46 70 555 0192",
+        roomNumber: 5,
+        checkIn: "2026-12-11",
+        checkOut: "2026-12-14",
+        guests: 2,
+        channel: "Direct Site",
+        total: 375,
+        status: "Confirmed",
+        notes: "Quiet room preferred"
+      }
+    ];
+
+    /**
+     * Builds a detailed room-scene data-URI SVG per room so previewing always
+     * displays warm Oaxacan room interiors/patios even when ./photos/room-XX.jpg
+     * files are not present in the local folder yet.
+     */
+    function buildRoomSceneFallback(room) {
+      let featureMarkup = "";
+      switch (room.number) {
+        case 1:
+          featureMarkup = `
+            <rect x="0" y="290" width="640" height="110" fill="#c85a32" />
+            <rect x="75" y="65" width="120" height="130" rx="8" fill="#fef3c7" stroke="#92400e" stroke-width="4" />
+            <line x1="255" y1="0" x2="255" y2="120" stroke="#334155" stroke-width="3" />
+            <circle cx="255" cy="132" r="20" fill="#fde047" stroke="#92400e" stroke-width="3" />
+            <rect x="330" y="185" width="245" height="115" rx="12" fill="#5c3a21" />
+            <rect x="342" y="205" width="221" height="82" rx="8" fill="#ffffff" />
+            <rect x="342" y="254" width="221" height="33" rx="6" fill="#1d4ed8" />
+          `;
+          break;
+        case 2:
+          featureMarkup = `
+            <rect x="0" y="280" width="640" height="120" fill="#86efac" />
+            <rect x="60" y="225" width="190" height="62" rx="10" fill="#a16207" />
+            <circle cx="340" cy="185" r="46" fill="#16a34a" />
+            <circle cx="372" cy="195" r="36" fill="#22c55e" />
+            <rect x="440" y="210" width="145" height="78" rx="8" fill="#78350f" />
+            <circle cx="115" cy="150" r="28" fill="#db2777" />
+          `;
+          break;
+        case 3:
+          featureMarkup = `
+            <rect x="0" y="295" width="640" height="105" fill="#d6b892" />
+            <ellipse cx="420" cy="335" rx="150" ry="32" fill="#9a3412" />
+            <rect x="305" y="155" width="230" height="145" rx="16" fill="#78350f" />
+            <rect x="318" y="210" width="204" height="82" rx="8" fill="#fffbeb" />
+            <rect x="90" y="205" width="110" height="90" rx="16" fill="#c85a32" />
+            <rect x="235" y="135" width="44" height="58" rx="8" fill="#fde68a" stroke="#92400e" stroke-width="3" />
+          `;
+          break;
+        default:
+          featureMarkup = `
+            <rect x="0" y="285" width="640" height="115" fill="#e7d7c1" />
+            <rect x="150" y="160" width="340" height="135" rx="14" fill="#6b4423" />
+            <rect x="166" y="195" width="308" height="90" rx="8" fill="#ffffff" />
+            <rect x="166" y="242" width="308" height="43" rx="6" fill="#1e40af" />
+            <circle cx="95" cy="135" r="26" fill="#f59e0b" opacity="0.85" />
+          `;
+          break;
+      }
+
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400">
+          <defs>
+            <linearGradient id="wallGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#fffaf2" />
+              <stop offset="100%" stop-color="#f3e5d0" />
+            </linearGradient>
+          </defs>
+          <rect width="640" height="400" fill="url(#wallGrad)" />
+          ${featureMarkup}
+          <rect x="20" y="344" width="600" height="36" rx="8" fill="#172554" opacity="0.88" />
+          <text x="36" y="367" fill="#ffffff" font-family="sans-serif" font-size="15" font-weight="bold">
+            Room ${room.number} · ${escapeXml(room.name)} ($${room.rate}/night)
+          </text>
+        </svg>
+      `.trim();
+
+      return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+    }
+
+    function escapeXml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function getRoomPhotoPath(roomNumber) {
+      const num = Number(roomNumber) || 1;
+      const filename = ROOM_PHOTO_FILES[num] || `room-${String(num).padStart(2, "0")}.jpg`;
+      return `./photos/${filename}`;
+    }
+
+    function attachPhotoFallback(imgEl, room) {
+      imgEl.onerror = function () {
+        this.onerror = null;
+        this.src = buildRoomSceneFallback(room);
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          return {
+            bookings: [...DEFAULT_BOOKINGS],
+            photoPresets: JSON.parse(JSON.stringify(DEFAULT_PHOTO_PRESETS))
+          };
+        }
+        const parsed = JSON.parse(raw);
+        return {
+          bookings: Array.isArray(parsed.bookings) ? parsed.bookings : [...DEFAULT_BOOKINGS],
+          photoPresets: parsed.photoPresets || JSON.parse(JSON.stringify(DEFAULT_PHOTO_PRESETS))
+        };
+      } catch (e) {
+        return {
+          bookings: [...DEFAULT_BOOKINGS],
+          photoPresets: JSON.parse(JSON.stringify(DEFAULT_PHOTO_PRESETS))
+        };
+      }
+    }
+
+    let appState = loadState();
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        // Ignore storage quota errors
+      }
+    }
+
+    function showToast(message, isError = false) {
+      const toast = document.getElementById("toast");
+      const box = document.getElementById("toast-box");
+      const icon = document.getElementById("toast-icon");
+      const text = document.getElementById("toast-text");
+
+      text.textContent = message;
+      icon.textContent = isError ? "!" : "✓";
+      box.className = isError
+        ? "rounded-2xl px-4 py-3 shadow-lg border bg-rose-950 text-rose-100 border-rose-700 flex items-center gap-3 text-sm"
+        : "rounded-2xl px-4 py-3 shadow-lg border bg-slate-900 text-white border-slate-700 flex items-center gap-3 text-sm";
+
+      toast.classList.remove("translate-y-24", "opacity-0");
+      toast.classList.add("translate-y-0", "opacity-100");
+
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.remove("translate-y-0", "opacity-100");
+        toast.classList.add("translate-y-24", "opacity-0");
+      }, 3200);
+    }
+
+    function datesOverlap(startA, endA, startB, endB) {
+      return startA < endB && endA > startB;
+    }
+
+    function getRoomConflict(roomNumber, checkIn, checkOut, ignoreId = null) {
+      if (!checkIn || !checkOut || checkOut <= checkIn) return null;
+      return appState.bookings.find((b) => {
+        if (b.status === "Cancelled") return false;
+        if (ignoreId && b.id === ignoreId) return false;
+        if (Number(b.roomNumber) !== Number(roomNumber)) return false;
+        return datesOverlap(checkIn, checkOut, b.checkIn, b.checkOut);
+      }) || null;
+    }
+
+    function calculateNights(checkIn, checkOut) {
+      if (!checkIn || !checkOut) return 0;
+      const d1 = new Date(checkIn + "T00:00:00");
+      const d2 = new Date(checkOut + "T00:00:00");
+      const diff = Math.round((d2 - d1) / (1000 * 60 * 60 * 24));
+      return diff > 0 ? diff : 0;
+    }
+
+    function buildFilterCss(brightness, warmth, contrast) {
+      const b = (Number(brightness) / 100).toFixed(2);
+      const s = (Number(warmth) / 100).toFixed(2);
+      const hue = (-Math.round(Number(warmth) * 0.27));
+      const c = (Number(contrast) / 100).toFixed(2);
+      return `brightness(${b}) sepia(${s}) hue-rotate(${hue}deg) contrast(${c})`;
+    }
+
+    function renderRoomsGrid() {
+      const grid = document.getElementById("rooms-grid");
+      const checkIn = document.getElementById("status-checkin").value;
+      const checkOut = document.getElementById("status-checkout").value;
+
+      let openCount = 0;
+      grid.innerHTML = "";
+
+      DEFAULT_ROOMS.forEach((room) => {
+        const preset = appState.photoPresets[room.number] || DEFAULT_PHOTO_PRESETS[room.number];
+        const filterCss = buildFilterCss(preset.brightness, preset.warmth, preset.contrast);
+        const conflict = getRoomConflict(room.number, checkIn, checkOut);
+        const isAvailable = !conflict && checkIn && checkOut && checkOut > checkIn;
+        if (isAvailable) openCount++;
+
+        const card = document.createElement("article");
+        card.className = "bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-sm flex flex-col justify-between";
+
+        card.innerHTML = `
+          <div>
+            <div class="aspect-[16/10] bg-slate-100 overflow-hidden relative">
+              <img
+                src="${getRoomPhotoPath(room.number)}"
+                alt="Room ${room.number} ${escapeHtml(room.name)}"
+                style="filter: ${filterCss};"
+                class="w-full h-full object-cover"
+              />
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-xs font-bold ${
+                isAvailable
+                  ? "bg-emerald-100 text-emerald-900 border border-emerald-200"
+                  : "bg-rose-100 text-rose-900 border border-rose-200"
+              }">
+                ${isAvailable ? "Open for Dates" : "Booked / Overlap"}
+              </span>
+            </div>
+            <div class="p-5 space-y-2">
+              <div class="flex items-baseline justify-between gap-2">
+                <h3 class="font-display text-lg font-bold text-slate-900">
+                  Room ${room.number} · ${escapeHtml(room.name)}
+                </h3>
+                <span class="text-sm font-bold text-terracotta-600 shrink-0">$${room.rate}/nt</span>
+              </div>
+              <div class="text-xs font-medium text-slate-500">
+                ${escapeHtml(room.bed)} · Up to ${room.maxGuests} guests
+              </div>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                ${escapeHtml(room.description)}
+              </p>
+              ${conflict ? `<p class="text-xs text-rose-700 font-medium">Conflict with ${escapeHtml(conflict.id)} (${conflict.checkIn} → ${conflict.checkOut})</p>` : ""}
+            </div>
+          </div>
+          <div class="px-5 pb-5 pt-2 flex items-center justify-between gap-2 border-t border-slate-100">
+            <button type="button" onclick="openRoomInStudio(${room.number})" class="px-3 py-2 rounded-xl bg-sand-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition cursor-pointer">
+              Edit Photo
+            </button>
+            <button type="button" onclick="selectRoomForBooking(${room.number})" class="px-3.5 py-2 rounded-xl bg-cobalt-700 hover:bg-cobalt-600 text-white text-xs font-semibold transition cursor-pointer">
+              Book Room
+            </button>
+          </div>
+        `;
+
+        const img = card.querySelector("img");
+        attachPhotoFallback(img, room);
+        grid.appendChild(card);
+      });
+
+      const activeCount = appState.bookings.filter((b) => b.status !== "Cancelled").length;
+      document.getElementById("hero-open-rooms").textContent = String(openCount);
+      document.getElementById("hero-active-bookings").textContent = String(activeCount);
+      document.getElementById("header-bookings-count").textContent = String(appState.bookings.length);
+      document.getElementById("hero-date-window").textContent = `${checkIn || "—"} → ${checkOut || "—"}`;
+    }
+
+    function syncDatesFromStatusBar() {
+      const checkIn = document.getElementById("status-checkin").value;
+      const checkOut = document.getElementById("status-checkout").value;
+      if (checkIn) document.getElementById("input-checkin").value = checkIn;
+      if (checkOut) document.getElementById("input-checkout").value = checkOut;
+      renderRoomsGrid();
+      evaluateBookingFormConflict();
+    }
+
+    function selectRoomForBooking(roomNumber) {
+      document.getElementById("input-room").value = String(roomNumber);
+      evaluateBookingFormConflict();
+      document.getElementById("booking-section").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function openRoomInStudio(roomNumber) {
+      document.getElementById("photo-room-select").value = String(roomNumber);
+      selectPhotoRoom(roomNumber);
+      document.getElementById("photo-studio-section").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function populateRoomSelectors() {
+      const photoSelect = document.getElementById("photo-room-select");
+      const bookingSelect = document.getElementById("input-room");
+
+      photoSelect.innerHTML = "";
+      bookingSelect.innerHTML = "";
+
+      DEFAULT_ROOMS.forEach((r) => {
+        const opt1 = document.createElement("option");
+        opt1.value = String(r.number);
+        opt1.textContent = `Room ${r.number} · ${r.name}`;
+        photoSelect.appendChild(opt1);
+
+        const opt2 = document.createElement("option");
+        opt2.value = String(r.number);
+        opt2.textContent = `Room ${r.number} · ${r.name} ($${r.rate}/nt, max ${r.maxGuests})`;
+        bookingSelect.appendChild(opt2);
+      });
+    }
+
+    function selectPhotoRoom(roomNumber) {
+      const num = Number(roomNumber) || 1;
+      const room = DEFAULT_ROOMS.find((r) => r.number === num) || DEFAULT_ROOMS[0];
+      const preset = appState.photoPresets[room.number] || DEFAULT_PHOTO_PRESETS[room.number];
+      const path = getRoomPhotoPath(room.number);
+
+      document.getElementById("photo-caption").textContent = `Room ${room.number} · ${room.name}`;
+      document.getElementById("photo-path-badge").textContent = path;
+
+      document.getElementById("ctrl-brightness").value = preset.brightness;
+      document.getElementById("ctrl-warmth").value = preset.warmth;
+      document.getElementById("ctrl-contrast").value = preset.contrast;
+
+      const origImg = document.getElementById("studio-original-img");
+      const editImg = document.getElementById("studio-edited-img");
+      const fullImg = document.getElementById("studio-full-img");
+
+      origImg.src = path;
+      editImg.src = path;
+      fullImg.src = path;
+
+      attachPhotoFallback(origImg, room);
+      attachPhotoFallback(editImg, room);
+      attachPhotoFallback(fullImg, room);
+
+      applyPhotoControls();
+    }
+
+    function applyPhotoControls() {
+      const brightness = document.getElementById("ctrl-brightness").value;
+      const warmth = document.getElementById("ctrl-warmth").value;
+      const contrast = document.getElementById("ctrl-contrast").value;
+
+      document.getElementById("label-brightness").textContent = `${brightness}%`;
+      document.getElementById("label-warmth").textContent = `${warmth}%`;
+      document.getElementById("label-contrast").textContent = `${contrast}%`;
+
+      const filterCss = buildFilterCss(brightness, warmth, contrast);
+      document.getElementById("studio-edited-img").style.filter = filterCss;
+      document.getElementById("studio-full-img").style.filter = filterCss;
+      document.getElementById("photo-preset-summary").textContent = `filter: ${filterCss};`;
+    }
+
+    function togglePhotoViewMode() {
+      const sbs = document.getElementById("stage-side-by-side");
+      const full = document.getElementById("stage-full-preview");
+      const btn = document.getElementById("toggle-view-mode-btn");
+
+      if (photoViewMode === "side-by-side") {
+        photoViewMode = "full";
+        sbs.classList.add("hidden");
+        full.classList.remove("hidden");
+        btn.textContent = "View: Full Preview";
+      } else {
+        photoViewMode = "side-by-side";
+        full.classList.add("hidden");
+        sbs.classList.remove("hidden");
+        btn.textContent = "View: Side-by-Side";
+      }
+    }
+
+    function savePhotoAdjustmentToRoom() {
+      const num = Number(document.getElementById("photo-room-select").value) || 1;
+      appState.photoPresets[num] = {
+        brightness: Number(document.getElementById("ctrl-brightness").value),
+        warmth: Number(document.getElementById("ctrl-warmth").value),
+        contrast: Number(document.getElementById("ctrl-contrast").value)
+      };
+      saveState();
+      renderRoomsGrid();
+      showToast(`Saved photo adjustment for Room ${num}.`);
+    }
+
+    function copyPhotoPresetCSS() {
+      const css = document.getElementById("photo-preset-summary").textContent;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(css).then(() => showToast("Copied CSS filter preset.")).catch(() => showToast(css));
+      } else {
+        showToast(css);
+      }
+    }
+
+    function resetPhotoControls() {
+      const num = Number(document.getElementById("photo-room-select").value) || 1;
+      const def = DEFAULT_PHOTO_PRESETS[num] || { brightness: 110, warmth: 20, contrast: 108 };
+      document.getElementById("ctrl-brightness").value = def.brightness;
+      document.getElementById("ctrl-warmth").value = def.warmth;
+      document.getElementById("ctrl-contrast").value = def.contrast;
+      applyPhotoControls();
+      showToast("Reset photo sliders to default.");
+    }
+
+    function evaluateBookingFormConflict() {
+      const roomNum = Number(document.getElementById("input-room").value) || 1;
+      const room = DEFAULT_ROOMS.find((r) => r.number === roomNum) || DEFAULT_ROOMS[0];
+      const checkIn = document.getElementById("input-checkin").value;
+      const checkOut = document.getElementById("input-checkout").value;
+      const guests = Number(document.getElementById("input-guests").value) || 1;
+
+      const alertBox = document.getElementById("booking-conflict-alert");
+      const priceEl = document.getElementById("booking-price-preview");
+      const submitBtn = document.getElementById("booking-submit-btn");
+
+      const nights = calculateNights(checkIn, checkOut);
+      const total = nights * room.rate;
+      priceEl.textContent = `Estimated Stay Total: $${total} (${nights} ${nights === 1 ? "night" : "nights"} × $${room.rate})`;
+
+      if (!checkIn || !checkOut || checkOut <= checkIn) {
+        alertBox.className = "md:col-span-2 lg:col-span-3 rounded-2xl p-4 border text-xs sm:text-sm bg-amber-50 border-amber-200 text-amber-900";
+        alertBox.textContent = "Check-out date must be after check-in date.";
+        submitBtn.disabled = true;
+        submitBtn.classList.add("opacity-50", "cursor-not-allowed");
+        return false;
+      }
+
+      if (guests > room.maxGuests) {
+        alertBox.className = "md:col-span-2 lg:col-span-3 rounded-2xl p-4 border text-xs sm:text-sm bg-rose-50 border-rose-200 text-rose-900";
+        alertBox.textContent = `Room ${room.number} (${room.name}) holds up to ${room.maxGuests} guests. Reduce guests or select a larger room.`;
+        submitBtn.disabled = true;
+        submitBtn.classList.add("opacity-50", "cursor-not-allowed");
+        return false;
+      }
+
+      const conflict = getRoomConflict(room.number, checkIn, checkOut);
+      if (conflict) {
+        alertBox.className = "md:col-span-2 lg:col-span-3 rounded-2xl p-4 border text-xs sm:text-sm bg-rose-50 border-rose-200 text-rose-900";
+        alertBox.textContent = `Double-booking blocked: Room ${room.number} already has ${conflict.id} (${conflict.guest}) from ${conflict.checkIn} to ${conflict.checkOut} via ${conflict.channel}.`;
+        submitBtn.disabled = true;
+        submitBtn.classList.add("opacity-50", "cursor-not-allowed");
+        return false;
+      }
+
+      alertBox.className = "md:col-span-2 lg:col-span-3 rounded-2xl p-4 border text-xs sm:text-sm bg-emerald-50 border-emerald-200 text-emerald-900";
+      alertBox.textContent = `Available: Room ${room.number} (${room.name}) has no overlapping reservations from ${checkIn} to ${checkOut}.`;
+      submitBtn.disabled = false;
+      submitBtn.classList.remove("opacity-50", "cursor-not-allowed");
+      return true;
+    }
+
+    function handleCreateBooking(event) {
+      event.preventDefault();
+      if (!evaluateBookingFormConflict()) {
+        showToast("Cannot save booking due to date conflict or validation error.", true);
+        return;
+      }
+
+      const guest = document.getElementById("input-guest").value.trim();
+      const contact = document.getElementById("input-contact").value.trim();
+      const roomNumber = Number(document.getElementById("input-room").value);
+      const checkIn = document.getElementById("input-checkin").value;
+      const checkOut = document.getElementById("input-checkout").value;
+      const channel = document.getElementById("input-channel").value;
+      const guests = Number(document.getElementById("input-guests").value) || 1;
+      const notes = document.getElementById("input-notes").value.trim();
+
+      const room = DEFAULT_ROOMS.find((r) => r.number === roomNumber) || DEFAULT_ROOMS[0];
+      const nights = calculateNights(checkIn, checkOut);
+      const total = nights * room.rate;
+
+      const nextNum = 100 + appState.bookings.length + 1;
+      const newBooking = {
+        id: `CA-${nextNum}`,
+        guest,
+        contact,
+        roomNumber,
+        checkIn,
+        checkOut,
+        guests,
+        channel,
+        total,
+        status: "Confirmed",
+        notes
+      };
+
+      appState.bookings.unshift(newBooking);
+      saveState();
+
+      document.getElementById("input-guest").value = "";
+      document.getElementById("input-contact").value = "";
+      document.getElementById("input-notes").value = "";
+
+      renderRoomsGrid();
+      renderBookingsSheet();
+      evaluateBookingFormConflict();
+      showToast(`Saved booking ${newBooking.id} for ${guest}.`);
+    }
+
+    function updateBookingStatus(id, status) {
+      const target = appState.bookings.find((b) => b.id === id);
+      if (!target) return;
+      target.status = status;
+      saveState();
+      renderRoomsGrid();
+      renderBookingsSheet();
+      evaluateBookingFormConflict();
+      showToast(`Booking ${id} marked as ${status}.`);
+    }
+
+    function deleteBooking(id) {
+      appState.bookings = appState.bookings.filter((b) => b.id !== id);
+      saveState();
+      renderRoomsGrid();
+      renderBookingsSheet();
+      evaluateBookingFormConflict();
+      showToast(`Deleted booking ${id}.`);
+    }
+
+    function renderBookingsSheet() {
+      const tbody = document.getElementById("bookings-table-body");
+      const search = (document.getElementById("sheet-search").value || "").toLowerCase().trim();
+      const channelFilter = document.getElementById("sheet-filter-channel").value;
+      const statusFilter = document.getElementById("sheet-filter-status").value;
+
+      const filtered = appState.bookings.filter((b) => {
+        if (channelFilter !== "ALL" && b.channel !== channelFilter) return false;
+        if (statusFilter !== "ALL" && b.status !== statusFilter) return false;
+        if (search) {
+          const room = DEFAULT_ROOMS.find((r) => r.number === Number(b.roomNumber));
+          const hay = `${b.id} ${b.guest} ${b.contact} ${b.channel} ${b.status} ${b.notes} Room ${b.roomNumber} ${room ? room.name : ""}`.toLowerCase();
+          if (!hay.includes(search)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById("header-bookings-count").textContent = String(appState.bookings.length);
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="10" class="px-4 py-8 text-center text-slate-500 text-sm">
+              No reservations match the current search or filter.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map((b) => {
+        const room = DEFAULT_ROOMS.find((r) => r.number === Number(b.roomNumber));
+        const statusBadge =
+          b.status === "Confirmed"
+            ? "bg-emerald-100 text-emerald-900"
+            : b.status === "Pending"
+            ? "bg-amber-100 text-amber-900"
+            : "bg-slate-200 text-slate-700";
+
+        return `
+          <tr class="hover:bg-sand-50/70">
+            <td class="px-4 py-3 font-mono font-bold text-slate-900 whitespace-nowrap">${escapeHtml(b.id)}</td>
+            <td class="px-4 py-3">
+              <div class="font-semibold text-slate-900">${escapeHtml(b.guest)}</div>
+              <div class="text-xs text-slate-500">${escapeHtml(b.contact)}</div>
+              ${b.notes ? `<div class="text-xs text-slate-500 italic">${escapeHtml(b.notes)}</div>` : ""}
+            </td>
+            <td class="px-4 py-3 whitespace-nowrap">Room ${b.roomNumber} · ${escapeHtml(room ? room.name : "")}</td>
+            <td class="px-4 py-3 whitespace-nowrap">${escapeHtml(b.checkIn)}</td>
+            <td class="px-4 py-3 whitespace-nowrap">${escapeHtml(b.checkOut)}</td>
+            <td class="px-4 py-3 whitespace-nowrap">${b.guests}</td>
+            <td class="px-4 py-3 whitespace-nowrap"><span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-cobalt-50 text-cobalt-800">${escapeHtml(b.channel)}</span></td>
+            <td class="px-4 py-3 font-semibold whitespace-nowrap">$${b.total}</td>
+            <td class="px-4 py-3 whitespace-nowrap"><span class="px-2.5 py-1 rounded-full text-xs font-semibold ${statusBadge}">${escapeHtml(b.status)}</span></td>
+            <td class="px-4 py-3 text-right whitespace-nowrap space-x-1">
+              ${b.status !== "Confirmed" ? `<button type="button" onclick="updateBookingStatus('${b.id}', 'Confirmed')" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-semibold cursor-pointer">Confirm</button>` : ""}
+              ${b.status !== "Cancelled" ? `<button type="button" onclick="updateBookingStatus('${b.id}', 'Cancelled')" class="px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-semibold cursor-pointer">Cancel</button>` : ""}
+              <button type="button" onclick="deleteBooking('${b.id}')" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-800 text-xs font-semibold cursor-pointer">Delete</button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function exportBookingsCSV() {
+      const headers = ["ID", "Guest", "Contact", "Room", "Check-In", "Check-Out", "Guests", "Channel", "Total", "Status", "Notes"];
+      const rows = appState.bookings.map((b) => [
+        b.id,
+        b.guest,
+        b.contact,
+        `Room ${b.roomNumber}`,
+        b.checkIn,
+        b.checkOut,
+        b.guests,
+        b.channel,
+        b.total,
+        b.status,
+        b.notes || ""
+      ]);
+
+      const csvContent = [headers, ...rows]
+        .map((row) => row.map((cell) => `"${String(cell).replace(/"/g, '""')}"`).join(","))
+        .join("\n");
+
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.setAttribute("download", "casa-azul-bookings.csv");
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+      showToast("Exported casa-azul-bookings.csv.");
+    }
+
+    function resetToDefaultData() {
+      appState = {
+        bookings: [...DEFAULT_BOOKINGS],
+        photoPresets: JSON.parse(JSON.stringify(DEFAULT_PHOTO_PRESETS))
+      };
+      saveState();
+      selectPhotoRoom(Number(document.getElementById("photo-room-select").value) || 1);
+      renderRoomsGrid();
+      renderBookingsSheet();
+      evaluateBookingFormConflict();
+      showToast("Reset bookings and photo presets to default data.");
+    }
+
+    // Initial render
+    populateRoomSelectors();
+    selectPhotoRoom(1);
+    renderRoomsGrid();
+    renderBookingsSheet();
+    evaluateBookingFormConflict();
+  </script>
+</body>
+</html>
